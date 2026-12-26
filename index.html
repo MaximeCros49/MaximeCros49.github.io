@@ -5,28 +5,96 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light">
-<title>Accès privé</title>
+<title>Le bureau MDR — Accès privé</title>
 <style>
+@font-face{font-family:MDRLogo;src:url(data:font/woff;base64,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) format('woff');font-weight:700;font-display:swap}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:Arial,sans-serif;background:#fff;color:#252525}
-body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px}
-form{width:min(100%,340px);display:flex;flex-direction:column;gap:12px}
-label{font-size:15px;font-weight:600}
+html,body{margin:0;min-height:100%;font-family:Arial,sans-serif;background:#fbf6e8;color:#07383b}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px}
+.login-shell{width:min(100%,840px);display:flex;flex-direction:column;align-items:center}
+#mdr-intro{width:100%;aspect-ratio:820/390;overflow:hidden}
+#mdr-intro svg{display:block;width:100%;height:100%}
+form{width:min(100%,340px);display:flex;flex-direction:column;gap:12px;margin-top:clamp(-40px,-3.3vw,-16px);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .85s ease,transform .85s ease;pointer-events:none}
+form.ready{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+label{font-size:14px;font-weight:600}
 input,button{width:100%;height:48px;font:16px Arial,sans-serif;border-radius:8px}
-input{border:1px solid #c8c8c8;padding:0 12px;letter-spacing:3px}
-input:focus{outline:2px solid #444;outline-offset:2px}
-button{border:0;background:#242424;color:#fff;cursor:pointer;font-weight:600}
+input{border:1px solid #879f91;background:#fffdf6;padding:0 12px;letter-spacing:3px;color:#07383b}
+input:focus{outline:2px solid #468b73;outline-offset:3px}
+button{border:0;background:#07383b;color:#fff;cursor:pointer;font-weight:600;transition:background .2s}
+button:hover:not(:disabled){background:#146451}
+button:focus-visible{outline:2px solid #468b73;outline-offset:3px}
 button:disabled{opacity:.55;cursor:wait}
 #status{min-height:20px;margin:0;font-size:13px;color:#a52a2a;line-height:1.45}
+@media(max-height:520px) and (orientation:landscape){.login-shell{width:min(100%,580px)}#mdr-intro{max-height:230px}form{margin-top:-10px}}
+@media(prefers-reduced-motion:reduce){form,button{transition:none}}
 </style>
 </head>
 <body>
-<form id="unlock">
+<main class="login-shell">
+<div id="mdr-intro" role="img" aria-label="MDR — Max Data Refinement"></div>
+<form id="unlock" inert aria-hidden="true">
 <label for="password">Mot de passe</label>
-<input id="password" type="password" inputmode="numeric" autocomplete="off" autofocus required>
+<input id="password" type="password" inputmode="numeric" autocomplete="off" required>
 <button id="submit" type="submit">Entrer</button>
 <p id="status" role="status" aria-live="polite"></p>
 </form>
+</main>
+<script>
+(function(){
+const W=1280,H=720, duration=5.2;
+const colors=['#b8edb9','#a8e1ae','#8dcea0','#6fb78c','#a0dba9','#87ca9e','#64b389','#37976e','#78c38f','#5db286','#35976f','#137958','#4cad7e','#258a66','#086b53','#03473f'];
+const ink='#07383b',bg='#fbf6e8';
+const perm=[10,1,14,7,5,12,3,9,15,4,0,13,6,11,8,2];
+const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+const mix=(a,b,t)=>a+(b-a)*t;
+const grid=(i)=>[i%4*49,Math.floor(i/4)*49];
+const steps=[perm.slice()];
+while(steps[steps.length-1].some((v,i)=>v!==i)){
+const old=steps[steps.length-1],next=old.slice(),used=new Set();
+for(let i=0;i<16;i++){if(next[i]===i||used.has(i))continue;const j=next.indexOf(i);if(used.has(j))continue;[next[i],next[j]]=[next[j],next[i]];used.add(i);used.add(j);}
+steps.push(next);
+}
+function frame(t){
+const gather=ease((t-.35)/1.20),sort=ease((t-1.85)/1.6),slide=ease((t-3.50)/.90);
+const ox=mix(545,315,slide),oy=265; 
+const tiles=colors.map((c,i)=>{
+const from=grid(perm[i]),angle=(i*2.399963),r=172+((i*37)%95);
+const start=[95+Math.cos(angle)*r,95+Math.sin(angle)*r*.69];
+let x,y;
+if(t<1.85){x=mix(start[0],from[0]+21.5,gather)-21.5;y=mix(start[1],from[1]+21.5,gather)-21.5;}
+else{const k=Math.min(steps.length-2,Math.floor(Math.max(0,Math.min(1,(t-1.85)/1.6))*(steps.length-1))),u=ease(Math.max(0,Math.min(1,(t-1.85)/1.6))*(steps.length-1)-k);const a=grid(steps[k][i]),b=grid(steps[k+1][i]),dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,arc=Math.sin(Math.PI*u)*20;x=mix(a[0],b[0],u)-dy/d*arc;y=mix(a[1],b[1],u)+dx/d*arc;}
+const appear=ease((t-(i%7)*.055)/.4);
+const scale=mix(.25,1,appear);
+return '<rect x="'+(ox+x+(43-43*scale)/2)+'" y="'+(oy+y+(43-43*scale)/2)+'" width="'+43*scale+'" height="'+43*scale+'" rx="8" opacity="'+appear+'" fill="'+c+'"/>';
+}).join('');
+const reveal=ease((t-3.85)/.72), sub=ease((t-4.4)/.55);
+const word='<g fill="'+ink+'" fill-rule="evenodd"><path d="M0 130V0h46l38 55L122 0h46v130h-43V58L84 112 43 58v72z"/><path d="M180 0h69c54 0 78 25 78 65s-24 65-78 65h-69z M224 37v56h23c23 0 35-9 35-28s-12-28-35-28z"/><path d="M339 0h87c38 0 56 19 56 47 0 20-11 34-28 41l39 42h-56l-39-45h-15v45h-44z M383 35v23h38c11 0 17-4 17-12 0-7-6-11-17-11z"/></g>';
+return '<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="230 150 820 390"><rect width="1280" height="720" fill="'+bg+'"/><defs><clipPath id="reveal"><rect x="0" y="-2" width="'+(494*reveal)+'" height="134"/></clipPath></defs>'+tiles+'<g transform="translate(532 283) scale(.87)"><g clip-path="url(#reveal)" opacity="'+reveal+'">'+word+'</g><g opacity="'+sub+'" transform="translate(0 '+(166+7*(1-sub))+')"><text x="0" y="0" font-family="MDRLogo,Arial,sans-serif" font-weight="700" font-size="28" letter-spacing="6.4" fill="'+ink+'">MAX DATA REFINEMENT</text></g></g></svg>';
+}
+const scene=document.getElementById('mdr-intro'), gate=document.getElementById('unlock');
+let ended=false;
+function finish(){
+ if(ended)return;
+ ended=true;
+ scene.innerHTML=frame(duration);
+ gate.removeAttribute('inert');
+ gate.removeAttribute('aria-hidden');
+ requestAnimationFrame(()=>gate.classList.add('ready'));
+}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
+const start=performance.now();
+function tick(now){
+ if(ended)return;
+ const t=Math.min(duration,(now-start)/1000);
+ if(t>=duration){finish();return;}
+ scene.innerHTML=frame(t);
+ requestAnimationFrame(tick);
+}
+scene.innerHTML=frame(0);
+requestAnimationFrame(tick);
+setTimeout(finish,(duration+0.25)*1000);
+})();
+</script>
 <script>
 'use strict';
 const salt=decode('nnjqGdeuHdjIQJsQZHMCkQ==');
