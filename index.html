@@ -12,7 +12,7 @@ body{display:grid;place-items:center;min-height:100dvh;padding:14px;overflow-x:h
 button,input{font:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid #ffdc8d;outline-offset:4px}
-.console{position:relative;width:min(100%,1800px);min-height:calc(100dvh - 28px);display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--orange);background:radial-gradient(ellipse at 50% 45%,#221305 0%,#0d0e0a 48%,#070906 100%);box-shadow:0 0 30px #f67a0b0c;isolation:isolate;overflow:hidden;padding:0 24px 19px}
+.console{position:relative;width:min(100%,1800px);min-height:calc(100dvh - 28px);display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--red);background:radial-gradient(ellipse at 50% 45%,#221305 0%,#0d0e0a 48%,#070906 100%);box-shadow:0 0 30px #f67a0b0c;isolation:isolate;overflow:hidden;padding:0 24px 19px}
 .console:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(14.285% - 1px),#823c152d calc(14.285% - 1px),#823c152d 14.285%),repeating-linear-gradient(0deg,transparent 0,transparent calc(16.66% - 1px),#823c152d calc(16.66% - 1px),#823c152d 16.66%);pointer-events:none}
 .scanlines{position:fixed;inset:0;z-index:10;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0,transparent 2px,#0005 3px,#0005 4px);opacity:.2}
 .scanbeam{position:absolute;height:90px;left:0;right:0;top:-95px;pointer-events:none;background:linear-gradient(transparent,#ff9b2307,transparent);animation:scan 11s linear infinite;z-index:2}
@@ -26,10 +26,10 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;mi
 .diagram-shell{position:relative;width:min(100%,1430px);margin:0 auto;flex:1;display:grid;align-items:center;min-height:0}
 .diagram{display:block;width:100%;max-height:calc(100dvh - 250px);overflow:visible}
 .frame-line{fill:none;stroke:#9b4e14;stroke-width:1.6;vector-effect:non-scaling-stroke}
-.corner{fill:#f82c17}.module{--node:#cf6d13;--accent:#93260f;--inner:#0d0a07;transition:opacity .45s;opacity:.22}
-.module[data-state="boot"]{opacity:1;--node:#ffad38;--accent:#d57c0b;animation:power .7s ease infinite alternate}
-.module[data-state="ready"]{opacity:1;--node:#ff9b23;--accent:#a1410b}
-.module[data-state="checking"]{opacity:1;--node:#ffe08b;--accent:#ff9b23;animation:power .36s ease infinite alternate}
+.corner{fill:#f82c17}.module{--node:#cf3428;--accent:#932017;--inner:#0d0a07;transition:opacity .45s;opacity:.22}
+.module[data-state="boot"]{opacity:1;--node:#ff6250;--accent:#cd271a;animation:power .7s ease infinite alternate}
+.module[data-state="ready"]{opacity:1;--node:#ff4938;--accent:#b62419}
+.module[data-state="checking"]{opacity:1;--node:#ff8b76;--accent:#ec3628;animation:power .36s ease infinite alternate}
 .module[data-state="yes"]{opacity:1;--node:#6df78d;--accent:#185c38;filter:drop-shadow(0 0 7px #50ee7d35)}
 .module[data-state="no"]{opacity:1;--node:#ff4534;--accent:#ae170c;filter:drop-shadow(0 0 8px #f22b213f)}
 @keyframes power{from{opacity:.5}to{opacity:1}}
@@ -78,8 +78,25 @@ input{width:100%;min-width:0;height:65px;background:#0b0b08;color:#ffd59b;border
 @media(min-width:1000px) and (min-height:720px){.console{padding:0 36px 22px}.diagram{max-height:calc(100dvh - 240px)}}
 @media(max-width:700px){body{padding:7px}.console{min-height:calc(100dvh - 14px);padding:0 12px 12px}.header-right{gap:8px}#clock{display:none}.brand{letter-spacing:.05em}.diagram{max-height:none}.access{margin-bottom:28px}.access-form{grid-template-columns:1fr;gap:10px}.submit{height:52px}label{padding:0 10px;font-size:12px}input{height:58px;font-size:22px;padding:0 12px}.status-row{font-size:10px}.progress{width:65px}.svg-metadata{display:none}.node-name{font-size:40px!important}.node-status{font-size:21px!important}.center-title{font-size:55px}.center-sub{font-size:17px}.diagram-shell{align-items:center}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}.scanbeam{display:none}}
+
+/* Emergency tiles: one real SVG cell per position, all independent. */
+.emergency-background{display:none;pointer-events:none;position:fixed;inset:0;z-index:0;overflow:hidden;background:#100b0b;isolation:isolate}
+.emergency-grid{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:hidden}
+.alert-cell{fill:#080505;stroke:#a4392c;stroke-width:1.35;stroke-linejoin:round;transition:fill .11s ease,stroke .11s ease}
+.alert-mark,.alert-label{fill:#ff594b;transition:fill .11s ease}
+.alert-label{text-anchor:middle;font-family:"Arial Narrow",Arial,sans-serif;font-weight:800;font-size:14px;letter-spacing:.1px;paint-order:stroke;stroke:#ff594b;stroke-width:.2px}
+.alert-hex.is-lit .alert-cell{fill:#f53625;stroke:#ff7454}
+.alert-hex.is-lit .alert-mark,.alert-hex.is-lit .alert-label{fill:#110606}.alert-hex.is-lit .alert-label{stroke:#110606}
+.emergency-background[data-mode="wave"] .alert-cell,.emergency-background[data-mode="wave"] .alert-mark,.emergency-background[data-mode="wave"] .alert-label{transition:none}
+.emergency-vignette{position:absolute;inset:0;background:linear-gradient(180deg,#0b0a0822,transparent 25%,transparent 80%,#0b0a0822);pointer-events:none}
+@media(min-width:1200px) and (min-aspect-ratio:4/3){
+ .emergency-background{display:block}
+ .console{z-index:1;width:min(calc(100vw - 2 * clamp(68px,7.8vw,210px)),1800px);background:radial-gradient(ellipse at 50% 45%,rgba(34,19,5,.93) 0%,rgba(13,14,10,.935) 48%,rgba(7,9,6,.94) 100%);box-shadow:0 0 0 5px #0e0909d9,0 0 36px #060503bc}
+}
+@media(prefers-reduced-motion:reduce){.alert-cell,.alert-mark,.alert-label{transition:none}}
 </style></head>
 <body>
+<div class="emergency-background" id="emergency-background" data-mode="idle" aria-hidden="true"><svg class="emergency-grid" id="emergency-grid" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"></svg><div class="emergency-vignette"></div></div>
 <div class="scanlines" aria-hidden="true"></div>
 <main class="console" id="console" data-phase="boot" aria-label="Terminal MAGI Consensus">
 <div class="scanbeam" aria-hidden="true"></div>
@@ -109,6 +126,7 @@ input{width:100%;min-width:0;height:65px;background:#0b0b08;color:#ffd59b;border
 </section>
 </main>
 <script>
+(() => {
 'use strict';
 const $=id=>document.getElementById(id);
 const ids=['melchior','balthasar','casper'];
@@ -117,12 +135,75 @@ let generation=0,phase='boot';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,reduced.matches?Math.min(ms,120):ms));
 const form=$('access-form'),input=$('code'),submit=$('submit'),label=$('button-label'),feedback=$('feedback'),screen=$('console');
+
+// Decorative emergency animation. It never authenticates or modifies the office.
+const emergency=(()=>{
+ const layer=$('emergency-background'),grid=$('emergency-grid'),ns='http://www.w3.org/2000/svg';
+ let cells=[],edgeCells=[],ordered=[],litCount=0,mode='idle',idleTimer=null,raf=null,resolveWave=null;
+ const offTimers=new Map();
+ function svg(tag,attrs){const el=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);return el}
+ function makeCell(x,y){const g=svg('g',{class:'alert-hex',transform:'translate('+x+' '+y+')'});
+ const hex=svg('polygon',{class:'alert-cell',points:'23,2 69,2 91,40 69,78 23,78 1,40'});
+ const mark=svg('path',{class:'alert-mark',d:'M46 10l-9 13h18z M46 70l-9 -13h18z'});
+ const text=svg('text',{class:'alert-label',x:'46',y:'45',textLength:'78',lengthAdjust:'spacingAndGlyphs'});text.textContent='EMERGENCY';g.append(hex,mark,text);return g}
+ function clearIdle(){clearTimeout(idleTimer);idleTimer=null;for(const t of offTimers.values())clearTimeout(t);offTimers.clear()}
+ function shuffle(array){const out=array.slice();for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
+ function build(){
+  clearIdle();cells=[];edgeCells=[];grid.replaceChildren();const w=window.innerWidth,h=window.innerHeight;
+  grid.setAttribute('viewBox','0 0 '+w+' '+h);
+  const bounds=screen.getBoundingClientRect();const fragment=document.createDocumentFragment();
+  const cols=Math.max(2,Math.round((w-96)/69)+1),step=(w-96)/(cols-1);
+  // Align complete outer columns to both screen edges; continue the grid behind the translucent console.
+  for(let col=0;col<cols;col++){
+   const x=2+col*step;const atEdge=x<bounds.left||x+92>bounds.right;
+   for(let y=-80+(col%2)*40;y<h;y+=80){const g=makeCell(x,y);fragment.append(g);cells.push(g);if(atEdge)edgeCells.push(g)}
+  }
+  grid.append(fragment);
+  if(mode==='idle')queuePulse();else{ordered=shuffle(cells);litCount=0;if(mode==='done')cells.forEach(c=>c.classList.add('is-lit'))}
+ }
+ function queuePulse(){
+  if(mode!=='idle'||reduced.matches)return;
+  idleTimer=setTimeout(()=>{
+   if(mode!=='idle')return;
+   const pool=edgeCells.length&&Math.random()<.85?edgeCells:cells;const available=pool.filter(c=>!offTimers.has(c));
+   // Most events are single independent tiles; sometimes two or three overlap.
+   const count=Math.random()<.77?1:Math.random()<.8?2:3;
+   for(const c of shuffle(available).slice(0,count)){
+    c.classList.add('is-lit');
+    const t=setTimeout(()=>{if(mode==='idle')c.classList.remove('is-lit');offTimers.delete(c)},650+Math.random()*1100);
+    offTimers.set(c,t);
+   }
+   queuePulse();
+  },320+Math.random()*820);
+ }
+ function cancelWave(){if(raf!==null)cancelAnimationFrame(raf);raf=null;if(resolveWave){const fn=resolveWave;resolveWave=null;fn()}}
+ function reset(){cancelWave();clearIdle();mode='idle';layer.dataset.mode='idle';cells.forEach(c=>c.classList.remove('is-lit'));queuePulse()}
+ function startWave(){
+  cancelWave();clearIdle();mode='wave';layer.dataset.mode='wave';cells.forEach(c=>c.classList.remove('is-lit'));
+  ordered=shuffle(cells);litCount=0;const start=performance.now();
+  return new Promise(resolve=>{resolveWave=resolve;
+   const frame=now=>{
+    if(mode!=='wave'){cancelWave();return}
+    const elapsed=now-start;
+    // Fill each tile over 1.32 s, then hold the completely red screen until 1.50 s.
+    const count=reduced.matches?ordered.length:Math.min(ordered.length,Math.floor(elapsed/600*ordered.length));
+    while(litCount<count)ordered[litCount++].classList.add('is-lit');
+    if(elapsed>=700){mode='done';layer.dataset.mode='done';raf=null;const fn=resolveWave;resolveWave=null;if(fn)fn();return}
+    raf=requestAnimationFrame(frame);
+   };raf=requestAnimationFrame(frame);
+  });
+ }
+ function stop(){clearIdle();cancelWave();window.removeEventListener('resize',build);reduced.removeEventListener?.('change',reset)}
+ window.addEventListener('resize',build);reduced.addEventListener?.('change',reset);build();
+ return {reset,startWave,stop};
+})();
+
 function setPhase(value,message,detail){phase=value;screen.dataset.phase=value;$('svg-result').textContent=message;feedback.textContent=detail;}
 function node(id,state){$(id).dataset.state=state;$(id+'-status').textContent=terms[state];$('link-'+id).dataset.state=state;$('core-'+id).dataset.state=state;}
 function outer(state){for(const id of ['outer-left','outer-right','outer-bottom'])$(id).dataset.state=state}
 function progress(n){document.querySelectorAll('.progress i').forEach((el,i)=>el.classList.toggle('active',i<n))}
 function ready(){ids.forEach(id=>node(id,'ready'));outer('ready');setPhase('ready','EN ATTENTE','SYSTÈME OPÉRATIONNEL · SAISISSEZ VOTRE CODE');input.disabled=false;submit.disabled=false;label.textContent='ENTRER';progress(0)}
-async function boot(){const run=++generation;input.value='';input.disabled=true;submit.disabled=true;label.textContent='ENTRER';ids.forEach(id=>node(id,'off'));outer('off');progress(0);setPhase('boot','INITIALISATION','MISE SOUS TENSION...');
+async function boot(){const run=++generation;emergency.reset();input.value='';input.disabled=true;submit.disabled=true;label.textContent='ENTRER';ids.forEach(id=>node(id,'off'));outer('off');progress(0);setPhase('boot','INITIALISATION','MISE SOUS TENSION...');
 await delay(400);if(run!==generation)return;
 for(let i=0;i<ids.length;i++){node(ids[i],'boot');feedback.textContent='INITIALISATION · '+ids[i].toUpperCase();await delay(550);if(run!==generation)return;node(ids[i],'ready');progress(i+1);await delay(180);if(run!==generation)return}
 outer('ready');await delay(350);if(run!==generation)return;ready()}
@@ -144,14 +225,16 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(phase==='granted'
 const run=++generation;const value=input.value;input.disabled=true;submit.disabled=true;label.textContent='ANALYSE';ids.forEach(id=>node(id,'ready'));outer('checking');progress(0);setPhase('checking','VOTE EN COURS','TRANSMISSION DU CODE...');
 if(!globalThis.crypto?.subtle){ready();feedback.textContent='OUVREZ CETTE PAGE VIA HTTPS';return;}
 const office=await unlockOffice(value);const valid=office!==null;if(run!==generation)return;
+const emergencyWave=valid?emergency.startWave():null;
 await delay(130);if(run!==generation)return;
 for(let i=0;i<ids.length;i++){node(ids[i],'checking');feedback.textContent=ids[i].toUpperCase()+' · ANALYSE DU CODE';await delay(260);if(run!==generation)return;node(ids[i],valid?'yes':'no');progress(i+1);await delay(70);if(run!==generation)return;}
 outer(valid?'yes':'no');await delay(110);if(run!==generation)return;
-if(valid){setPhase('granted','ACCESS GRANTED','CONSENSUS 3/3 · ACCÈS AUTORISÉ');input.value='';input.disabled=true;submit.disabled=true;label.textContent='AUTORISÉ';await delay(300);if(run!==generation)return;clearInterval(clockTimer);document.open();document.write(office);document.close();}
+if(valid){setPhase('granted','ACCESS GRANTED','CONSENSUS 3/3 · ACCÈS AUTORISÉ');input.value='';input.disabled=true;submit.disabled=true;label.textContent='AUTORISÉ';await emergencyWave;if(run!==generation)return;emergency.stop();clearInterval(clockTimer);document.open();document.write(office);document.close();}
 else{setPhase('denied','ACCESS DENIED','CONSENSUS 0/3 · CODE INCORRECT');input.value='';input.disabled=false;submit.disabled=false;label.textContent='RÉESSAYER';input.focus()}
 });
 $('restart').addEventListener('click',boot);
 function tick(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
 tick();const clockTimer=setInterval(tick,1000);boot();
+})();
 </script>
 </body></html>
