@@ -229,10 +229,41 @@ async function resumeOffice(){
   return new TextDecoder('utf-8',{fatal:true}).decode(decoded);
  }catch{try{sessionStorage.removeItem(SESSION_KEY)}catch{}return null;}
 }
-function openOffice(page){
- emergency.stop();clearInterval(clockTimer);
- if(location.hash==='#retour-mdr'||location.hash==='#retour-maxcdr')history.replaceState(null,'',location.pathname+location.search);
- document.open();document.write(page);document.close();
+async function openOffice(page){
+ try{
+  // Wait until the original document has finished parsing before replacing its content.
+  if(document.readyState==='loading')await new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
+  // Do not call document.write on a document resumed asynchronously from a stored key.
+  const parsed=new DOMParser().parseFromString(page,'text/html');
+  if(!parsed.querySelector('#scene')||!parsed.head||!parsed.body)throw new Error('Bureau incomplet');
+  const scripts=[...parsed.querySelectorAll('script')].map(s=>({text:s.textContent,attrs:[...s.attributes].map(a=>[a.name,a.value])}));
+  parsed.querySelectorAll('script').forEach(s=>s.remove());
+  if(scripts.some(s=>s.attrs.some(a=>a[0]==='src')))throw new Error('Scripts externes inattendus');
+  const nextHead=document.importNode(parsed.head,true),nextBody=document.importNode(parsed.body,true);
+  try{if(['#retour-mdr','#retour-maxcdr'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search);}catch{}
+  emergency.stop();clearInterval(clockTimer);
+  document.head.replaceWith(nextHead);
+  document.body.replaceWith(nextBody);
+  document.documentElement.lang=parsed.documentElement.lang||'fr';
+  // Parsed scripts are inert; execute the two trusted decrypted inline scripts in their original order.
+  for(const entry of scripts){
+   const script=document.createElement('script');
+   for(const [name,value] of entry.attrs)script.setAttribute(name,value);
+   script.textContent=entry.text;
+   document.body.append(script);
+  }
+  return true;
+ }catch(error){
+  console.error('MAXCDR: chargement du bureau impossible',error);
+  try{sessionStorage.removeItem(SESSION_KEY);}catch{}
+  // Recover instead of leaving MAGI frozen. If already partially replaced, reload the gate.
+  if(!document.getElementById('access-form')||!document.getElementById('clock')){
+   location.replace(location.pathname+location.search);return false;
+  }
+  input.disabled=false;submit.disabled=false;ready();
+  feedback.textContent='RETOUR IMPOSSIBLE · SAISISSEZ VOTRE CODE';
+  return false;
+ }
 }
 async function unlockOffice(value){
  pendingSessionKey=null;
@@ -254,13 +285,13 @@ const emergencyWave=valid?emergency.startWave():null;
 await delay(130);if(run!==generation)return;
 for(let i=0;i<ids.length;i++){node(ids[i],'checking');feedback.textContent=ids[i].toUpperCase()+' · ANALYSE DU CODE';await delay(260);if(run!==generation)return;node(ids[i],valid?'yes':'no');progress(i+1);await delay(70);if(run!==generation)return;}
 outer(valid?'yes':'no');await delay(110);if(run!==generation)return;
-if(valid){setPhase('granted','ACCESS GRANTED','CONSENSUS 3/3 · ACCÈS AUTORISÉ');input.value='';input.disabled=true;submit.disabled=true;label.textContent='AUTORISÉ';await emergencyWave;if(run!==generation)return;saveSession();openOffice(office);}
+if(valid){setPhase('granted','ACCESS GRANTED','CONSENSUS 3/3 · ACCÈS AUTORISÉ');input.value='';input.disabled=true;submit.disabled=true;label.textContent='AUTORISÉ';await emergencyWave;if(run!==generation)return;saveSession();await openOffice(office);}
 else{setPhase('denied','ACCESS DENIED','CONSENSUS 0/3 · CODE INCORRECT');input.value='';input.disabled=false;submit.disabled=false;label.textContent='RÉESSAYER';input.focus()}
 });
 $('restart').addEventListener('click',boot);
 function tick(){const d=new Date();$('clock').textContent=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
 tick();const clockTimer=setInterval(tick,1000);
-(async()=>{const office=await resumeOffice();if(office){openOffice(office);return;}boot();})();
+(async()=>{const office=await resumeOffice();if(office){await openOffice(office);return;}boot();})();
 })();
 </script>
 </body></html>
